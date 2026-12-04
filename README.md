@@ -1,11 +1,37 @@
-<div align="center">
+# 保质期管家
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+对齐「物品日记」交互体验的家庭物品保质期管理与全屏扫码入库应用。
 
-  <h1>Built with AI Studio</h2>
+## 当前已实现能力（Web 全栈版）
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. **首页与物品管理**
+   - 顶部「标签 / 搜索物品 / 地点」三维筛选栏
+   - 两层统计汇总卡：过期 · 临期 · 安全，以及 已开封 · 未开封 一键筛选
+   - 底部「列表 — 深蓝圆形相机按钮 — 我的」导航，点击中间按钮弹出毛玻璃拱形三入口（「手动输入」「图片识别」「扫描入库」）
+2. **全屏无框实时扫码入库**
+   - 无白框、无遮罩、免按快门，支持点击画面定位对焦与闪光灯控制
+   - 底部紧凑可收起五字段实时面板（条形码 / 名称 / 保质期 / 生产日期 / 到期日期）
+   - 每个字段支持独立「重新识别」，可选叠加显示「画面文字框」
+   - 支持 1080p 相机取景，无摄像头或电脑端自动切换「照片 + 手动条码」模式
+3. **两段式商品条码链路 + 三级兜底**
+   - **第一段（本地离线解码）**：优先调用浏览器原生 `BarcodeDetector`，回落 `ZXing`，内置 ≥8 位纯数字过滤、EAN/UPC 校验位验证、CODE-39/ITF 双次防误报、区域轮换解码及同码缓存/换码清字段
+   - **第二段（ANCC 商品库查询）**：服务端 Express 代理（`/api/ancc-lookup`）兼容 ANCC 老旧 RSA TLS 套件，4.5 秒超时不重试，自动去重拼接 `品牌 + 名称 + 规格`
+   - **三级兜底**：① 本地条码记忆秒出 → ② 查不到时手工录入并自动记住 → ③ 服务端 AI 视觉识别包装与喷码点阵日期（`/api/vision-recognize`）
+4. **确认物品信息与本地备份**
+   - 生产日期 / 保质期 / 到期日期三字段任意填两项自动互推第三项
+   - 「我的」页面支持 ANCC 实时查码测试、本地条码记忆管理与 JSON 一键导出/导入备份
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 本地运行
 
-</div>
+```bash
+npm install
+cp .env.example .env
+# 如需启用 AI 视觉兜底识别，请在 .env 中填入 GEMINI_API_KEY
+npm run dev
+```
+
+服务默认运行在 `http://localhost:3000`。
+
+## 后续规划
+
+详见 [`ROADMAP.md`](./ROADMAP.md)（含 Android 原生 ML Kit 30–60ms 端侧升级 M1–M3 路线图、提醒系统与后续功能清单）。

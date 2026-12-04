@@ -1,0 +1,6 @@
+{
+  "name": "保质期管家",
+  "description": "对齐物品日记体验的全屏无框扫码入库与家庭物品保质期管理工具，支持本地条码解码、ANCC 商品库查询、本地条码记忆与 AI 视觉兜底识别。",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
